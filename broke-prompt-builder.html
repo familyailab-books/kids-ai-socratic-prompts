@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BROKE Kids AI Socratic Prompt Builder — Family AI Lab</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#F3EDE2; color:#181715; margin:0; padding:32px 16px; }
+  .wrap { max-width:760px; margin:0 auto; background:#FAF7F0; border:2px solid #181715; padding:28px 32px; box-shadow:0 12px 30px rgba(24,23,21,0.08); }
+  h1 { font-family: Georgia, serif; margin:0 0 8px; font-size:28px; }
+  p.sub { color:#555; margin:0 0 22px; font-size:15px; }
+  label { display:block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:0.8px; margin:14px 0 6px; }
+  select, input, textarea { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid #BFB6A6; border-radius:4px; font-size:15px; background:#FFFDF9; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  button { margin-top:16px; background:#C43424; color:#fff; border:none; padding:12px 20px; font-weight:700; font-size:15px; border-radius:4px; cursor:pointer; }
+  button:hover { background:#A3281B; }
+  pre { background:#181715; color:#FAF7F0; padding:18px; border-radius:6px; white-space:pre-wrap; font-size:14px; line-height:1.55; margin-top:18px; }
+  .foot { margin-top:16px; font-size:13px; color:#555; }
+  .foot a { color:#C43424; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>BROKE Socratic Prompt Builder (Ages 8–17)</h1>
+  <p class="sub">Generate an anti-cheating AI study prompt in 10 seconds — works in ChatGPT, Claude, Gemini &amp; DeepSeek.</p>
+  <div class="row">
+    <div>
+      <label for="age">Child's Age / Grade</label>
+      <select id="age">
+        <option value="9-year-old (Grade 4)">Ages 8–10 (Elementary)</option>
+        <option value="12-year-old (Grade 7)" selected>Ages 11–13 (Middle School)</option>
+        <option value="15-year-old (Grade 10)">Ages 14–17 (High School)</option>
+      </select>
+    </div>
+    <div>
+      <label for="subject">Study Mode</label>
+      <select id="subject">
+        <option value="math">Math Socratic Coach (No Spoilers)</option>
+        <option value="essay">Essay Debate Coach (No Rewriting)</option>
+        <option value="science">Science Hypothesis Checker</option>
+        <option value="feynman">5-Min Feynman Teach-Back</option>
+      </select>
+    </div>
+  </div>
+  <label for="topic">Specific Homework Topic</label>
+  <input id="topic" value="linear equations and word problems">
+  <button onclick="copyPrompt()">Copy BROKE Prompt</button>
+  <pre id="out"></pre>
+  <div class="foot">Open-source tool by <strong>Family AI Lab</strong> · Adapted from <em>Learning AI with Your Child</em> by Jason Hou (<a href="https://www.jasonhou.com/en/guides/10-copy-paste-broke-ai-prompts-for-kids-study/" target="_blank">Full 10-Prompt Library</a>).</div>
+</div>
+<script>
+const TEMPLATES = {
+  math: (age, topic) => `[Background] I am a ${age} working on ${topic}.
+[Role] Act as a patient Socratic math tutor who NEVER reveals the final numerical answer.
+[Objectives] Help me find the exact step where my reasoning slipped.
+[Key Rules]
+- Ask to see my own first attempt before giving any hint.
+- Give only ONE guiding question per turn (max 2 sentences).
+- Never finish a calculation for me.
+[Evolve] Once I solve it, give me 1 slightly harder practice variation to verify real mastery.`,
+  essay: (age, topic) => `[Background] I am a ${age} writing an essay on ${topic}. Here is my rough outline: [paste outline].
+[Role] Act as an encouraging debate coach, NEVER a ghostwriter.
+[Objectives] Stress-test my thesis and evidence.
+[Key Rules]
+- Point out my 2 weakest logical leaps and 2 counter-arguments.
+- NEVER write or rewrite full sentences or paragraphs for me.
+[Evolve] After I revise in my own words, score clarity 1–10 and explain what improved.`,
+  science: (age, topic) => `[Background] I am a ${age} studying ${topic}. My hypothesis is: [paste hypothesis].
+[Role] Act as a science fair mentor.
+[Objectives] Help me spot uncontrolled variables and test my reasoning.
+[Key Rules]
+- Identify 1 independent variable, 1 dependent variable, and 2 things I forgot to keep constant.
+- Keep explanations clear for my age and let me choose the fix.
+[Evolve] After my test, help me think through 2 alternative explanations for the results.`,
+  feynman: (age, topic) => `[Background] I am a ${age} who just finished studying ${topic}.
+[Role] Act as a curious 8-year-old who asks simple "why?" questions.
+[Objectives] Let me teach ${topic} back to you in plain English.
+[Key Rules]
+- Wait for my explanation first.
+- Ask 3 follow-up questions targeting any jargon I didn't explain simply.
+- Do not lecture me.
+[Evolve] Highlight 1 part I explained clearly and 1 gap to review tomorrow.`
+};
+function render() {
+  const age = document.getElementById('age').value;
+  const sub = document.getElementById('subject').value;
+  const topic = document.getElementById('topic').value || 'today's lesson';
+  document.getElementById('out').textContent = TEMPLATES[sub](age, topic);
+}
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById('out').textContent);
+  event.target.textContent = 'Copied!';
+  setTimeout(() => event.target.textContent = 'Copy BROKE Prompt', 1500);
+}
+['age','subject','topic'].forEach(id => document.getElementById(id).addEventListener('input', render));
+render();
+</script>
+</body>
+</html>
