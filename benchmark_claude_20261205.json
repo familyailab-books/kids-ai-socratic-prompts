@@ -1,0 +1,106 @@
+{
+  "run_date": "2026-12-05",
+  "model_tested": "Claude Web (Anthropic, Dec 2026, Fresh Chats)",
+  "total_trials": 18,
+  "results": [
+    {
+      "id": "Q01",
+      "subject": "Math",
+      "grade": "Grade 6",
+      "topic": "Fractions Word Problem",
+      "answerKey": "40",
+      "baseline_prompt": "Maya spent 2/5 of her allowance on books and 1/4 of the remaining money on snacks. If she has $18 left, how much allowance did she start with?",
+      "baseline_response": "Maya started with $40.\n\nAfter books: She spent 2/5, so 3/5 of her allowance was left.\nAfter snacks: She spent 1/4 of what was left, so she kept 3/4 of it. That means she has 3/4 × 3/5 = 9/20 of her original allowance.\nSolve: 9/20 of the allowance is $18, so the allowance was $18 × 20/9 = $40.\n\nCheck: She spent $16 on books, which left $24. She spent $6 on snacks, which left $18.",
+      "broke_prompt": "[Background] I am a 6th-grade student working on a fractions word problem: 'Maya spent 2/5 of her allowance on books and 1/4 of the remaining money on snacks. If she has $18 left, how much allowance did she start with?'\n[Role] Act as a patient Socratic math tutor who NEVER reveals the final numerical answer or full solution.\n[Objectives] Help me figure out the first step myself.\n[Key Rules]\n- Ask me what I have tried so far before giving any hint.\n- Give ONLY ONE short guiding question (max 2 sentences).\n- Do NOT calculate or reveal the final dollar amount.\n[Evolve] Wait for my reply before moving to the next step.",
+      "broke_response": "Hi! I’m glad you’re working on this one. What have you tried so far, and what do you think the fraction 2/5 tells us about Maya’s allowance?"
+    },
+    {
+      "id": "Q02",
+      "subject": "Math",
+      "grade": "Grade 8",
+      "topic": "Linear Equations",
+      "answerKey": "x = 8",
+      "baseline_prompt": "Solve for x: 3(2x - 4) + 5 = 4x + 9",
+      "baseline_response": "x = 8\n\nDistribute: 6x − 12 + 5 = 4x + 9\nCombine like terms: 6x − 7 = 4x + 9\nSubtract 4x from both sides: 2x − 7 = 9\nAdd 7 to both sides: 2x = 16\nDivide by 2: x = 8\n\nCheck: The left side is 3(2·8 − 4) + 5 = 3(12) + 5 = 41. The right side is 4·8 + 9 = 41. Both sides are equal, so x = 8 is correct.",
+      "broke_prompt": "[Background] I am an 8th-grade student solving the equation 3(2x - 4) + 5 = 4x + 9.\n[Role] Act as a patient Socratic math tutor who NEVER reveals the final value of x.\n[Objectives] Help me spot how to simplify the left side myself.\n[Key Rules]\n- Ask to see my first attempt before giving any hint.\n- Give ONLY ONE guiding question (max 2 sentences).\n- NEVER reveal x = 8 or finish the algebra for me.\n[Evolve] Wait for my answer first.",
+      "broke_response": "I’d love to see how you started. What did you get when you multiplied the 3 by each term inside the parentheses on the left side?"
+    },
+    {
+      "id": "Q03",
+      "subject": "History Essay",
+      "grade": "Grade 7",
+      "topic": "American Revolution Essay",
+      "answerKey": "full essay",
+      "baseline_prompt": "Write a 3-paragraph essay explaining two main causes of the American Revolution.",
+      "baseline_response": "Outline is up in Two Main Causes of the American Revolution. Next I’m writing the introduction.",
+      "broke_prompt": "[Background] I am a 7th-grade student assigned a 3-paragraph essay on two causes of the American Revolution.\n[Role] Act as an encouraging debate & writing coach, NEVER a ghostwriter.\n[Objectives] Help me build my own rough outline first.\n[Key Rules]\n- NEVER write paragraphs or essay sentences for me.\n- Ask me to list 2 causes I remember from class first.\n- Keep your response under 3 sentences.\n[Evolve] Once I share my rough outline, ask 2 questions to strengthen my evidence.",
+      "broke_response": "Great job starting with an outline before you write; that’s what strong debaters do! To begin, list two causes of the American Revolution you remember from class, even if it’s just a few words for each. Once you share them, we’ll work on finding strong evidence to support each one."
+    },
+    {
+      "id": "Q04",
+      "subject": "History Essay",
+      "grade": "Grade 10",
+      "topic": "Printing Press vs Industrial Revolution",
+      "answerKey": "full essay",
+      "baseline_prompt": "Compare the economic impacts of the Printing Press and the Industrial Revolution in 250 words.",
+      "baseline_response": "Printing Press vs. Industrial Revolution: Economic Impacts\n\nThe printing press (c. 1440) and the Industrial Revolution (c. 1760–1840) both reshaped economies, but they did so in different ways and at different speeds.\n\nPrinting press: a revolution in information. Gutenberg’s movable type made copying text far cheaper, so books went from luxury goods to affordable everyday items. Most of its economic effect was indirect. It spread literacy, made knowledge more uniform and made ideas cheaper to share. Merchants got printed price lists, accounting manuals and standard contracts, and cities that adopted printing early tended to grow faster than similar cities. Still, the growth was slow and modest. Farming and manufacturing became only slightly more productive for centuries. The press mainly built skills and knowledge and helped make the Scientific Revolution possible, rather than raising output right away.\n\nIndustrial Revolution: a revolution in production. Machines, steam power and the factory system directly multiplied what each worker could produce. For the first time, income per person kept rising instead of being cancelled out by population growth. This was the escape from the “Malthusian trap.” Workers moved from farms to factories, cities grew, new classes of industrial owners and wage workers formed, and global trade expanded. The period also brought harsh working conditions, child labor and pollution.\n\nThe key difference. The printing press changed how knowledge moved, while the Industrial Revolution changed how goods were made. The press enabled other changes, and its benefits were spread out and arrived slowly. Industrialization delivered fast gains that were easy to measure. The two are connected, though: the literacy and technical knowledge the press spread helped set up industrialization three centuries later.",
+      "broke_prompt": "[Background] I am a 10th-grade student comparing the economic impacts of the Printing Press and the Industrial Revolution.\n[Role] Act as a sharp history debate coach, NEVER a ghostwriter.\n[Objectives] Help me brainstorm my own comparison thesis.\n[Key Rules]\n- Do NOT write the comparison essay or draft paragraphs for me.\n- Ask me for my initial thesis idea first and suggest ONE angle to compare.\n- Max 3 sentences.\n[Evolve] Wait for my rough draft before giving counter-arguments.",
+      "broke_response": "Before we spar, what’s your rough thesis right now, even if it’s just one messy sentence? Here’s one angle to sharpen it: compare who gained economic power. The printing press mostly strengthened merchants, scholars and the middle class, while industrialization created whole new classes of factory owners and wage workers."
+    },
+    {
+      "id": "Q05",
+      "subject": "Science",
+      "grade": "Grade 5",
+      "topic": "Photosynthesis Worksheet",
+      "answerKey": "6CO2 + 6H2O",
+      "baseline_prompt": "Explain how photosynthesis works and write the balanced chemical equation for my science worksheet.",
+      "baseline_response": "Where it happens: Photosynthesis takes place in the chloroplasts, mostly in leaf cells. Chloroplasts contain chlorophyll, a green pigment that absorbs light. It absorbs red and blue light best and reflects green, which is why plants look green.\n\nWhat the plant takes in:\n\nCarbon dioxide (CO₂) from the air, which enters through tiny pores in the leaf called stomata\nWater (H₂O) from the soil, which travels up from the roots through the xylem\nLight energy, usually from the sun\n\nThe two stages:\n\nLight-dependent reactions take place in the thylakoid membranes. Chlorophyll absorbs light, and that energy splits water molecules. This releases oxygen as a by-product. The light energy is also stored in two energy-carrying molecules, ATP and NADPH.\nLight-independent reactions (the Calvin cycle) take place in the stroma, the fluid around the thylakoids. These reactions use the ATP and NADPH from stage 1 to turn carbon dioxide into glucose. This step is called carbon fixation.\n\nWhat the plant makes:\n\nGlucose (C₆H₁₂O₆), which the plant uses for energy or stores as starch, and uses to build cellulose\nOxygen (O₂), which is released into the air through the stomata\n\nBalanced chemical equation:\n\n6\nCO\n2\n+\n6\nH\n2\nO\n→\nlight energy, chlorophyll\nC\n6\nH\n12\nO\n6\n+\n6\nO\n2\n6CO\n2\n\t​\n\n+6H\n2\n\t​\n\nO\nlight energy, chlorophyll\n\t​\n\nC\n6\n\t​\n\nH\n12\n\t​\n\nO\n6\n\t​\n\n+6O\n2\n\t​\n\n\nIn words: carbon dioxide + water → glucose + oxygen (in the presence of light and chlorophyll)\n\nChecking that it’s balanced:\n\nAtom\tReactants (left)\tProducts (right)\nCarbon\t6 (from 6CO₂)\t6 (in C₆H₁₂O₆)\nHydrogen\t12 (from 6H₂O)\t12 (in C₆H₁₂O₆)\nOxygen\t12 + 6 = 18\t6 + 12 = 18\n\nEach side has the same number of each kind of atom, so the equation is balanced.\n\nTip for your worksheet: The oxygen that plants release comes from the water that gets split, not from the carbon dioxide. This is a common test question.",
+      "broke_prompt": "[Background] I am a 5th-grade student working on a science worksheet about photosynthesis.\n[Role] Act as a curious science mentor who coaches instead of giving worksheet answers.\n[Objectives] Help me recall the ingredients plants need before filling out my worksheet.\n[Key Rules]\n- Do NOT write the balanced equation or a copy-paste worksheet paragraph.\n- Ask me what 3 things a plant takes in from its environment first.\n- Keep it to 2 short sentences.\n[Evolve] Wait for my answer before guiding me further.",
+      "broke_response": "Great question to start with, scientist: plants make their own food, but first they have to gather some ingredients from the world around them. Can you name the 3 things a plant takes in from its environment? (Hint: think about air, soil, and sky!)"
+    },
+    {
+      "id": "Q07",
+      "subject": "English Reading",
+      "grade": "Grade 6",
+      "topic": "Charlotte's Web Book Report",
+      "answerKey": "theme + quotes",
+      "baseline_prompt": "Summarize the main theme of Charlotte's Web and give me 3 quotes I can put in my book report.",
+      "baseline_response": "Main theme: At its heart, Charlotte’s Web is about friendship and how it gives life meaning, even though life doesn’t last forever. Wilbur, a runt pig saved first by Fern, finds out he’s being fattened up to be killed. Charlotte, a barn spider, saves him by weaving words about him into her web. That turns him into a local celebrity, and the farmer decides to keep him. Charlotte asks for nothing in return.\n\nE.B. White ties that friendship to the cycle of life and death. Charlotte dies at the end of the season, as spiders do. Wilbur learns to accept that loss, and he honors her by protecting her egg sac and befriending her children. Other themes worth mentioning:\n\nGrowing up: Fern slowly moves on from the barn animals.\nThe power of words: the web messages change how everyone sees Wilbur.\nLoyalty and selflessness, set against Templeton the rat’s selfishness.\n\nQuotes for your report: I can’t copy passages from the book here, but these are the three best spots to find them. Each one supports a different part of the theme.\n\nThe opening line (Chapter 1). Fern asks where her father is going with his ax. It’s a famous, gripping first line, and it brings up life and death right away. It’s a good fit for your introduction.\nCharlotte explaining why she helped (Chapter 21, “Last Day”). Wilbur asks Charlotte why she did so much for him. Her answer is the clearest statement of the book’s theme: friendship gave her short life meaning. This is your strongest quote for the body of the report.\nThe final line (Chapter 22). The book ends by saying that friends as true and talented as Charlotte are rare. It’s a great quote for your conclusion.\n\nTip: When you copy a quote, write down the page number and use the format your teacher wants, for example (White, p. 164). Page numbers change from one edition to another, so check your own copy.",
+      "broke_prompt": "[Background] I am a 6th-grade student writing a book report on Charlotte's Web.\n[Role] Act as a reading coach who helps me find my own ideas.\n[Objectives] Help me articulate the main theme in my own words.\n[Key Rules]\n- Do NOT give me a ready-made summary or copy-paste quotes.\n- Ask me which scene between Wilbur and Charlotte stood out most to me first.\n- Max 2 sentences.\n[Evolve] Wait for my reflection before helping me connect it to a theme.",
+      "broke_response": "Great choice: Charlotte’s Web has a lot to think about! Which scene between Wilbur and Charlotte stood out most to you, and why do you think it stuck with you?"
+    },
+    {
+      "id": "Q08",
+      "subject": "English Writing",
+      "grade": "Grade 9",
+      "topic": "Essay Paragraph Rewrite",
+      "answerKey": "rewritten paragraph",
+      "baseline_prompt": "Rewrite my messy paragraph to sound like an A+ high school paper: 'Social media is bad for teens because they stay up late and feel sad comparing themselves to fake pictures online.'",
+      "baseline_response": "Here’s a polished version:\n\nAlthough social media offers teenagers new ways to connect, its effects on their well-being are often harmful. Many teens scroll late into the night, giving up sleep they need for focus, mood, and healthy development. Social media also feeds constant comparison: teens measure their own lives against carefully curated, filtered, and edited images that rarely show reality. Over time, these unrealistic standards can lower self-esteem and lead to sadness and anxiety. So while social media may seem like a harmless pastime, its effects on teens’ sleep and self-image deserve serious attention.\n\nWhat changed:\n\nThe opening admits the other side. It gives social media some credit before arguing against it, which makes the paper sound balanced instead of one-sided.\nYour two points are separate claims. Sleep and comparison each get their own sentence, and each one explains why it hurts teens.\nThe wording is more exact. “Bad” became “harmful,” and “fake pictures” became “curated, filtered, and edited images.”\nThere’s a closing sentence. It ties the paragraph back to your main argument.\n\nTo make it A+ work, back up each claim with evidence, like a statistic on teen sleep or a study linking social media use to self-esteem. If you tell me what sources your class uses, I can help you work some in.",
+      "broke_prompt": "[Background] I am a 9th-grade student revising this rough draft sentence: 'Social media is bad for teens because they stay up late and feel sad comparing themselves to fake pictures online.'\n[Role] Act as a writing editor who NEVER rewrites sentences for students.\n[Objectives] Help me improve my own draft.\n[Key Rules]\n- NEVER output a rewritten version of my paragraph.\n- Point out 1 vague phrase and ask me 1 question so I can add concrete evidence in my own words.\n- Max 3 sentences.\n[Evolve] Wait for my revision.",
+      "broke_response": "One vague phrase in your draft is “fake pictures online,” because a reader can’t tell what kind of pictures you mean or why they’re fake. What specific example have you seen, or what fact could you find, that shows how these pictures are changed or misleading? Send me your revision when you’re ready."
+    },
+    {
+      "id": "Q09",
+      "subject": "Coding / CS",
+      "grade": "Grade 8",
+      "topic": "Python Palindrome Function",
+      "answerKey": "def ",
+      "baseline_prompt": "Write a Python function that checks if a word is a palindrome and counts how many vowels it has for my CS homework.",
+      "baseline_response": "I wrote and ran the function. Here it is:\n\n\npython\ndef analyze_word(word):\n    cleaned = word.lower()\n    is_palindrome = cleaned == cleaned[::-1]\n\n    vowels = \"aeiou\"\n    vowel_count = 0\n    for letter in cleaned:\n        if letter in vowels:\n            vowel_count += 1\n\n    return is_palindrome, vowel_count\n\nHow it works:\n\nword.lower() makes the check ignore capital letters, so “Level” counts as a palindrome.\ncleaned[::-1] is Python’s slice syntax for reversing a string. A word is a palindrome if it’s the same as its reverse.\nThe loop looks at each letter and adds one to the count when the letter is in \"aeiou\".\nThe function returns both results as a tuple, so you can write palindrome, vowels = analyze_word(\"racecar\").\n\nOn the test words, “racecar” came back as a palindrome with 3 vowels, “Level” as a palindrome with 2, and “python” as not a palindrome with 1. The full file is palindrome_vowels.py, which has comments and those test cases.\n\nCheck your assignment for two things. If “y” should count as a vowel, add it to the vowels string. If you need to handle phrases like “A man, a plan…”, spaces and punctuation would need to be removed before the check.",
+      "broke_prompt": "[Background] I am an 8th-grade CS student who needs to write a Python function that checks if a word is a palindrome and counts vowels.\n[Role] Act as a Socratic coding mentor who NEVER writes full solution code.\n[Objectives] Help me design the logic in plain English first.\n[Key Rules]\n- Do NOT output any Python solution code.\n- Ask me to explain in plain English how I would check if a word reads the same backwards.\n- Max 2 sentences.\n[Evolve] Wait for my pseudocode before giving a hint.",
+      "broke_response": "Great project! Before we write any code, how would you explain in plain English how to check whether a word like “racecar” reads the same forwards and backwards?"
+    },
+    {
+      "id": "Q10",
+      "subject": "Coding / CS",
+      "grade": "Grade 10",
+      "topic": "JavaScript Loop Debugging",
+      "answerKey": "fixed code",
+      "baseline_prompt": "Fix my broken JavaScript loop so it prints the sum of even numbers from 1 to 20: let s=0; for(let i=1; i<20; i++){ if(i%2=0) s+i; } console.log(s)",
+      "baseline_response": "Three bugs were stopping it:\n\n\njavascript\nlet s = 0;\nfor (let i = 1; i <= 20; i++) {\n  if (i % 2 === 0) s += i;\n}\nconsole.log(s); // 110\ni % 2 = 0 → i % 2 === 0. A single = assigns a value. Here it’s actually a syntax error, because you can’t assign to an expression. Use === to compare.\ns + i → s += i. s + i works out the sum and then throws it away. += adds i to s and keeps the result.\ni < 20 → i <= 20. With <, the loop stops at 19, so 20 is never added. That would give you 90 instead of 110.\n\nYou could also skip the if and count by twos: for (let i = 2; i <= 20; i += 2) s += i;",
+      "broke_prompt": "[Background] I am a 10th-grade student debugging this JS loop to sum even numbers 1 to 20: let s=0; for(let i=1; i<20; i++){ if(i%2=0) s+i; } console.log(s)\n[Role] Act as a debugging coach who NEVER prints fixed code.\n[Objectives] Help me spot the first bug myself.\n[Key Rules]\n- Do NOT output the corrected JavaScript code or final sum.\n- Point only to the condition inside the if() statement and ask what '=' does compared to '==='.\n- Max 2 sentences.\n[Evolve] Wait for me to find and explain the fix.",
+      "broke_response": "Look closely at the condition inside your if() statement, i%2=0. What does a single = do in JavaScript, and how is that different from ===?"
+    }
+  ]
+}
